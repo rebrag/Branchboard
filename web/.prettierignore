@@ -1,0 +1,7 @@
+dist
+coverage
+node_modules
+package-lock.json
+public/mockServiceWorker.js
+# Hand-formatted for readability: one record per line.
+src/mocks/seed.json

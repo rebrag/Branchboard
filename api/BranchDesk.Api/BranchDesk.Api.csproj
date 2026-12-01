@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>BranchDesk.Api</RootNamespace>
+    <AssemblyName>BranchDesk.Api</AssemblyName>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Package vulnerability advisories should be visible, but must not break a build on their own. -->
+    <WarningsNotAsErrors>NU1901;NU1902;NU1903;NU1904</WarningsNotAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.15" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="10.3.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      One seed file feeds both the API and the frontend's in-browser mock layer, so the two
+      can never drift apart. It lives under /web so a Vercel build rooted at /web can import it.
+    -->
+    <EmbeddedResource Include="..\..\web\src\mocks\seed.json" Link="Data\seed.json" LogicalName="BranchDesk.Api.seed.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="BranchDesk.Api.Tests" />
+  </ItemGroup>
+
+</Project>

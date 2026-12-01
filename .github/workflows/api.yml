@@ -1,0 +1,143 @@
+name: API
+
+# Builds and tests the .NET 10 API on every change under /api, and deploys it to
+# Azure App Service (Linux) on pushes to main.
+#
+# One-time setup in GitHub (Settings > Secrets and variables > Actions):
+#   Secret    AZURE_WEBAPP_PUBLISH_PROFILE   contents of the App Service's publish profile file
+#   Variable  AZURE_WEBAPP_NAME              the App Service name, e.g. branch-desk-api
+# See README.md > Deployment for the full walkthrough.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'api/**'
+      # The API embeds this file as its seed data (see BranchDesk.Api.csproj).
+      - 'web/src/mocks/seed.json'
+      - '.github/workflows/api.yml'
+  pull_request:
+    paths:
+      - 'api/**'
+      - 'web/src/mocks/seed.json'
+      - '.github/workflows/api.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: api-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_VERSION: '10.0.x'
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  build-and-test:
+    name: Build and test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up .NET ${{ env.DOTNET_VERSION }}
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Restore
+        run: dotnet restore BranchDesk.slnx
+
+      - name: Build
+        run: dotnet build BranchDesk.slnx --configuration Release --no-restore
+
+      - name: Test
+        run: >
+          dotnet test BranchDesk.slnx
+          --configuration Release
+          --no-build
+          --logger "trx;LogFileName=test-results.trx"
+          --results-directory TestResults
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-test-results
+          path: api/TestResults
+          if-no-files-found: ignore
+
+      - name: Publish
+        run: >
+          dotnet publish BranchDesk.Api/BranchDesk.Api.csproj
+          --configuration Release
+          --no-build
+          --output "${{ runner.temp }}/publish"
+
+      - name: Upload deployment package
+        uses: actions/upload-artifact@v4
+        with:
+          name: api
+          path: ${{ runner.temp }}/publish
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    name: Deploy to Azure App Service
+    needs: build-and-test
+    # Deploy only what has landed on main; pull requests stop after build and test.
+    # Skipped (not failed) until the AZURE_WEBAPP_NAME repository variable has been set.
+    if: >-
+      github.event_name != 'pull_request' &&
+      github.ref == 'refs/heads/main' &&
+      vars.AZURE_WEBAPP_NAME != ''
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ steps.deploy.outputs.webapp-url }}
+    steps:
+      - name: Check deployment settings
+        env:
+          PUBLISH_PROFILE: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+        run: |
+          if [ -z "$PUBLISH_PROFILE" ]; then
+            echo "::error::Repository secret AZURE_WEBAPP_PUBLISH_PROFILE is not set. See README.md > Deployment."
+            exit 1
+          fi
+
+      - name: Download deployment package
+        uses: actions/download-artifact@v4
+        with:
+          name: api
+          path: publish
+
+      - name: Deploy
+        id: deploy
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ vars.AZURE_WEBAPP_NAME }}
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: publish
+
+      - name: Smoke test
+        env:
+          APP_URL: ${{ steps.deploy.outputs.webapp-url }}
+        run: |
+          # A free-tier instance can take a while to restart after a deployment.
+          for attempt in $(seq 1 12); do
+            if curl --fail --silent --show-error --max-time 30 "$APP_URL/health"; then
+              echo
+              echo "API is healthy."
+              exit 0
+            fi
+            echo "Attempt $attempt: not ready yet, retrying in 10s..."
+            sleep 10
+          done
+          echo "::error::The API did not report healthy at $APP_URL/health."
+          exit 1

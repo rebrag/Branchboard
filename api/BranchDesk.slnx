@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="BranchDesk.Api/BranchDesk.Api.csproj" />
+  <Project Path="BranchDesk.Api.Tests/BranchDesk.Api.Tests.csproj" />
+</Solution>

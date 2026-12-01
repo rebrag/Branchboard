@@ -1,0 +1,36 @@
+# --- .NET ---
+bin/
+obj/
+*.user
+*.suo
+.vs/
+TestResults/
+*.trx
+
+# Local SQLite database (created and seeded on startup)
+App_Data/
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# --- Node / Vite ---
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+
+# Local environment overrides. .env.example, .env.development and .env.mock are committed:
+# they contain no secrets (every VITE_* value is public by design).
+.env.local
+.env.*.local
+
+# --- Tooling ---
+.vercel/
+.claude/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db

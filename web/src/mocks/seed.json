@@ -1,0 +1,405 @@
+{
+  "_comment": "Single source of truth for Branch Desk demo data. Everything here is fictional. Consumed by the API (embedded resource, see api/BranchDesk.Api/BranchDesk.Api.csproj) and by the in-browser mock layer (web/src/mocks/db.ts). Dates are stored as offsets from 'today' so the demo always has tasks due today, overdue tasks and recently opened accounts. Interaction/account times are UTC hours.",
+  "customers": [
+    {
+      "firstName": "Ava", "lastName": "Thompson", "email": "ava.thompson@example.com", "phone": "(207) 555-0101",
+      "address": "14 Wharf Street, Port Ellery, ME 04107", "dateOfBirth": "1986-03-14", "customerSince": "2017-06-02",
+      "maskedSsn": "***-**-4821", "segment": "Retail",
+      "accounts": [
+        { "type": "Checking", "nickname": "Everyday Checking", "last4": "4418", "balance": 4210.55, "openedDaysAgo": 3105, "status": "Active", "ownership": "Individual" },
+        { "type": "Savings", "nickname": "Rainy Day Savings", "last4": "7302", "balance": 18450.0, "openedDaysAgo": 2240, "status": "Active", "ownership": "Individual" }
+      ],
+      "interactions": [
+        { "type": "BranchVisit", "summary": "Stopped by to ask about CD rates. Interested in a 12-month term once her year-end bonus posts.", "createdBy": "Jordan Lee", "daysAgo": 2, "hour": 15, "minute": 20 },
+        { "type": "PhoneCall", "summary": "Confirmed replacement debit card arrived and walked through activation.", "createdBy": "Dana Kim", "daysAgo": 16, "hour": 18, "minute": 5 },
+        { "type": "Note", "summary": "Prefers email for statements and a phone call for anything time-sensitive.", "createdBy": "Jordan Lee", "daysAgo": 74, "hour": 14, "minute": 40 }
+      ],
+      "tasks": [
+        { "title": "Call back with 12-month CD rate sheet", "dueInDays": 0, "status": "Open", "createdDaysAgo": 2 },
+        { "title": "Send savings goal worksheet", "dueInDays": -20, "status": "Done", "createdDaysAgo": 30 }
+      ]
+    },
+    {
+      "firstName": "Marcus", "lastName": "Rivera", "email": "marcus.rivera@example.com", "phone": "(207) 555-0102",
+      "address": "231 Lantern Hill Road, Port Ellery, ME 04107", "dateOfBirth": "1979-11-02", "customerSince": "2012-09-18",
+      "maskedSsn": "***-**-1907", "segment": "Retail",
+      "accounts": [
+        { "type": "Checking", "nickname": "Primary Checking", "last4": "2256", "balance": 2875.12, "openedDaysAgo": 4810, "status": "Active", "ownership": "Joint", "jointOwnerName": "Elena Rivera" },
+        { "type": "CD", "nickname": "12-Month CD", "last4": "9034", "balance": 15000.0, "openedDaysAgo": 310, "status": "Active", "ownership": "Individual", "termMonths": 12 }
+      ],
+      "interactions": [
+        { "type": "Email", "summary": "Requested updated proof of address after returned mail on his September statement.", "createdBy": "Jordan Lee", "daysAgo": 9, "hour": 16, "minute": 10 },
+        { "type": "PhoneCall", "summary": "Asked when his CD matures and what the renewal options are.", "createdBy": "Jordan Lee", "daysAgo": 31, "hour": 19, "minute": 45 }
+      ],
+      "tasks": [
+        { "title": "Collect updated proof of address", "dueInDays": -3, "status": "Open", "createdDaysAgo": 9 },
+        { "title": "Discuss CD renewal options before maturity", "dueInDays": 21, "status": "Open", "createdDaysAgo": 31 }
+      ]
+    },
+    {
+      "firstName": "Eleanor", "lastName": "Whitfield", "email": "eleanor.whitfield@example.com", "phone": "(207) 555-0103",
+      "address": "8 Seabright Lane, Marlow Cove, ME 04019", "dateOfBirth": "1951-07-28", "customerSince": "1998-04-06",
+      "maskedSsn": "***-**-3356", "segment": "Retail",
+      "accounts": [
+        { "type": "Checking", "nickname": "Senior Checking", "last4": "1180", "balance": 6312.4, "openedDaysAgo": 9800, "status": "Active", "ownership": "Individual" },
+        { "type": "Savings", "nickname": "Household Savings", "last4": "5527", "balance": 42780.33, "openedDaysAgo": 9100, "status": "Active", "ownership": "Individual" },
+        { "type": "CD", "nickname": "24-Month CD", "last4": "6641", "balance": 50000.0, "openedDaysAgo": 705, "status": "Active", "ownership": "Individual", "termMonths": 24 }
+      ],
+      "interactions": [
+        { "type": "BranchVisit", "summary": "Brought in her CD maturity notice. Wants to compare renewing against moving funds to savings.", "createdBy": "Jordan Lee", "daysAgo": 1, "hour": 14, "minute": 15 },
+        { "type": "PhoneCall", "summary": "Reported a suspicious text message. Confirmed it was not from Harborline and no information was shared.", "createdBy": "Contact Center", "daysAgo": 22, "hour": 17, "minute": 30 },
+        { "type": "Note", "summary": "Visits most Tuesday mornings. Prefers printed statements.", "createdBy": "Renee Alvarez", "daysAgo": 140, "hour": 15, "minute": 0 }
+      ],
+      "tasks": [
+        { "title": "Review CD maturity options with Eleanor", "dueInDays": 0, "status": "Open", "createdDaysAgo": 1 }
+      ]
+    },
+    {
+      "firstName": "Daniel", "lastName": "Okafor", "email": "daniel@okaforhardware.example.com", "phone": "(207) 555-0104",
+      "address": "402 Main Street, Port Ellery, ME 04107", "dateOfBirth": "1974-01-19", "customerSince": "2009-03-11",
+      "maskedSsn": "***-**-7742", "segment": "SmallBusiness",
+      "accounts": [
+        { "type": "Checking", "nickname": "Okafor Hardware Operating", "last4": "3091", "balance": 38214.87, "openedDaysAgo": 6100, "status": "Active", "ownership": "Individual" },
+        { "type": "Savings", "nickname": "Okafor Hardware Tax Reserve", "last4": "8450", "balance": 21500.0, "openedDaysAgo": 2950, "status": "Active", "ownership": "Individual" }
+      ],
+      "interactions": [
+        { "type": "BranchVisit", "summary": "Dropped off the weekly cash deposit. Mentioned he is pricing a second storefront for the spring.", "createdBy": "Jordan Lee", "daysAgo": 3, "hour": 13, "minute": 50 },
+        { "type": "Email", "summary": "Sent the small business checking fee schedule he asked for.", "createdBy": "Jordan Lee", "daysAgo": 12, "hour": 20, "minute": 5 }
+      ],
+      "tasks": [
+        { "title": "Introduce Daniel to the business lending team", "dueInDays": 5, "status": "Open", "createdDaysAgo": 3 }
+      ]
+    },
+    {
+      "firstName": "Priya", "lastName": "Raman", "email": "priya.raman@example.com", "phone": "(603) 555-0105",
+      "address": "77 Birchwood Court, Graywater, NH 03842", "dateOfBirth": "1991-09-05", "customerSince": "2020-01-27",
+      "maskedSsn": "***-**-2064", "segment": "Retail",
+      "accounts": [
+        { "type": "Checking", "nickname": "Everyday Checking", "last4": "6673", "balance": 1984.06, "openedDaysAgo": 2130, "status": "Active", "ownership": "Individual" },
+        { "type": "Savings", "nickname": "House Fund", "last4": "0915", "balance": 31250.75, "openedDaysAgo": 1460, "status": "Active", "ownership": "Individual" }
+      ],
+      "interactions": [
+        { "type": "PhoneCall", "summary": "Disputed a duplicate card charge from a hardware store. Opened a dispute and gave her the reference number.", "createdBy": "Jordan Lee", "daysAgo": 6, "hour": 18, "minute": 25 },
+        { "type": "BranchVisit", "summary": "Asked general questions about saving for a down payment.", "createdBy": "Dana Kim", "daysAgo": 48, "hour": 16, "minute": 0 }
+      ],
+      "tasks": [
+        { "title": "Follow up on duplicate charge dispute", "dueInDays": -1, "status": "Open", "createdDaysAgo": 6 }
+      ]
+    },
+    {
+      "firstName": "Samuel", "lastName": "Brooks", "email": "samuel.brooks@example.com", "phone": "(603) 555-0106",
+      "address": "19 Orchard Row, Graywater, NH 03842", "dateOfBirth": "1998-05-22", "customerSince": "2023-08-14",
+      "maskedSsn": "***-**-5530", "segment": "Retail",
+      "accounts": [
+        { "type": "Checking", "nickname": "Student Checking", "last4": "7718", "balance": 842.19, "openedDaysAgo": 835, "status": "Active", "ownership": "Individual" },
+        { "type": "Savings", "nickname": "Emergency Fund", "last4": "2209", "balance": 500.0, "openedDaysAgo": 2, "status": "Active", "ownership": "Individual" }
+      ],
+      "interactions": [
+        { "type": "BranchVisit", "summary": "Opened new Savings account via Branch Desk. Opening deposit $500.00 (cash).", "createdBy": "Jordan Lee", "daysAgo": 2, "hour": 17, "minute": 35 },
+        { "type": "Note", "summary": "Started a new job in October. Wants to set up direct deposit split between checking and savings.", "createdBy": "Jordan Lee", "daysAgo": 2, "hour": 17, "minute": 50 }
+      ],
+      "tasks": [
+        { "title": "Email direct deposit form to Samuel", "dueInDays": 1, "status": "Open", "createdDaysAgo": 2 }
+      ]
+    },
+    {
+      "firstName": "Grace", "lastName": "Lindqvist", "email": "grace@lindqvistbakery.example.com", "phone": "(207) 555-0107",
+      "address": "56 Mill Street, Marlow Cove, ME 04019", "dateOfBirth": "1983-12-09", "customerSince": "2016-02-22",
+      "maskedSsn": "***-**-8815", "segment": "SmallBusiness",
+      "accounts": [
+        { "type": "Checking", "nickname": "Lindqvist Bakery Operating", "last4": "4502", "balance": 12693.4, "openedDaysAgo": 3570, "status": "Active", "ownership": "Joint", "jointOwnerName": "Anders Lindqvist" },
+        { "type": "Savings", "nickname": "Equipment Fund", "last4": "3187", "balance": 9400.0, "openedDaysAgo": 1210, "status": "Active", "ownership": "Joint", "jointOwnerName": "Anders Lindqvist" }
+      ],
+      "interactions": [
+        { "type": "PhoneCall", "summary": "Asked for a new book of deposit slips and a change order for the holiday weekend.", "createdBy": "Jordan Lee", "daysAgo": 1, "hour": 19, "minute": 10 },
+        { "type": "BranchVisit", "summary": "Updated the signature card to add Anders as a joint owner on the equipment fund.", "createdBy": "Renee Alvarez", "daysAgo": 37, "hour": 14, "minute": 55 }
+      ],
+      "tasks": [
+        { "title": "Prepare holiday change order for pickup", "dueInDays": 0, "status": "Open", "createdDaysAgo": 1 },
+        { "title": "Order deposit slips for Lindqvist Bakery", "dueInDays": 3, "status": "Open", "createdDaysAgo": 1 }
+      ]
+    },
+    {
+      "firstName": "Thomas", "lastName": "Abernathy", "email": "thomas.abernathy@example.com", "phone": "(978) 555-0108",
+      "address": "310 Saltmarsh Road, Easthaven, MA 01930", "dateOfBirth": "1968-02-17", "customerSince": "2004-10-05",
+      "maskedSsn": "***-**-6129", "segment": "Retail",
+      "accounts": [
+        { "type": "Checking", "nickname": "Primary Checking", "last4": "9925", "balance": 7420.9, "openedDaysAgo": 7700, "status": "Active", "ownership": "Joint", "jointOwnerName": "Margaret Abernathy" },
+        { "type": "Savings", "nickname": "Vacation Savings", "last4": "1346", "balance": 5610.0, "openedDaysAgo": 3300, "status": "Active", "ownership": "Joint", "jointOwnerName": "Margaret Abernathy" },
+        { "type": "Savings", "nickname": "Old Holiday Club", "last4": "0078", "balance": 0.0, "openedDaysAgo": 6900, "status": "Closed", "ownership": "Individual" }
+      ],
+      "interactions": [
+        { "type": "Email", "summary": "Sent instructions for setting up travel notifications in online banking.", "createdBy": "Jordan Lee", "daysAgo": 5, "hour": 15, "minute": 45 },
+        { "type": "BranchVisit", "summary": "Ordered foreign currency ahead of a trip in January.", "createdBy": "Dana Kim", "daysAgo": 5, "hour": 14, "minute": 30 }
+      ],
+      "tasks": [
+        { "title": "Confirm foreign currency order has arrived", "dueInDays": 4, "status": "Open", "createdDaysAgo": 5 }
+      ]
+    },
+    {
+      "firstName": "Naomi", "lastName": "Castellanos", "email": "naomi.castellanos@example.com", "phone": "(978) 555-0109",
+      "address": "5 Heron Way, Easthaven, MA 01930", "dateOfBirth": "1989-08-30", "customerSince": "2019-05-20",
+      "maskedSsn": "***-**-9470", "segment": "Retail",
+      "accounts": [
+        { "type": "Checking", "nickname": "Everyday Checking", "last4": "5861", "balance": 3105.27, "openedDaysAgo": 2380, "status": "Active", "ownership": "Individual" }
+      ],
+      "interactions": [
+        { "type": "Note", "summary": "Mentioned she is expecting a baby in the spring and may want a savings account for the child later.", "createdBy": "Jordan Lee", "daysAgo": 14, "hour": 16, "minute": 20 },
+        { "type": "PhoneCall", "summary": "Reset her online banking password after a lockout.", "createdBy": "Contact Center", "daysAgo": 59, "hour": 21, "minute": 0 }
+      ],
+      "tasks": []
+    },
+    {
+      "firstName": "Henry", "lastName": "Zhao", "email": "henry@zhaofamilydental.example.com", "phone": "(603) 555-0110",
+      "address": "1200 Commerce Way, Suite 4, Graywater, NH 03842", "dateOfBirth": "1977-04-11", "customerSince": "2014-07-01",
+      "maskedSsn": "***-**-3018", "segment": "SmallBusiness",
+      "accounts": [
+        { "type": "Checking", "nickname": "Zhao Family Dental Operating", "last4": "6230", "balance": 64875.11, "openedDaysAgo": 4170, "status": "Active", "ownership": "Individual" },
+        { "type": "CD", "nickname": "Practice Reserve CD", "last4": "7754", "balance": 75000.0, "openedDaysAgo": 150, "status": "Active", "ownership": "Individual", "termMonths": 24 }
+      ],
+      "interactions": [
+        { "type": "Email", "summary": "Asked for a signed bank reference letter for an equipment lease application.", "createdBy": "Jordan Lee", "daysAgo": 8, "hour": 13, "minute": 30 },
+        { "type": "BranchVisit", "summary": "Reviewed remote deposit limits for the practice.", "createdBy": "Jordan Lee", "daysAgo": 44, "hour": 18, "minute": 15 }
+      ],
+      "tasks": [
+        { "title": "Send signed bank reference letter", "dueInDays": -5, "status": "Open", "createdDaysAgo": 8 }
+      ]
+    },
+    {
+      "firstName": "Olivia", "lastName": "Bennett", "email": "olivia.bennett@example.com", "phone": "(401) 555-0111",
+      "address": "42 Pinecrest Landing, Dunmore, RI 02818", "dateOfBirth": "1994-06-03", "customerSince": "2021-11-09",
+      "maskedSsn": "***-**-7286", "segment": "Retail",
+      "accounts": [
+        { "type": "Checking", "nickname": "Everyday Checking", "last4": "8097", "balance": 5230.48, "openedDaysAgo": 1480, "status": "Active", "ownership": "Individual" },
+        { "type": "CD", "nickname": "12-Month CD", "last4": "4126", "balance": 10000.0, "openedDaysAgo": 4, "status": "Active", "ownership": "Individual", "termMonths": 12 }
+      ],
+      "interactions": [
+        { "type": "BranchVisit", "summary": "Opened new CD account via Branch Desk. Opening deposit $10,000.00 (transfer from Everyday Checking). Term: 12 months.", "createdBy": "Jordan Lee", "daysAgo": 4, "hour": 15, "minute": 5 },
+        { "type": "PhoneCall", "summary": "Called to compare CD terms before coming in.", "createdBy": "Jordan Lee", "daysAgo": 7, "hour": 19, "minute": 20 }
+      ],
+      "tasks": [
+        { "title": "Mail CD certificate and disclosures copy", "dueInDays": 2, "status": "Open", "createdDaysAgo": 4 }
+      ]
+    },
+    {
+      "firstName": "Isaac", "lastName": "Feldman", "email": "isaac.feldman@example.com", "phone": "(401) 555-0112",
+      "address": "9 Quarry Street, Dunmore, RI 02818", "dateOfBirth": "1962-10-25", "customerSince": "2001-01-16",
+      "maskedSsn": "***-**-4593", "segment": "Retail",
+      "accounts": [
+        { "type": "Checking", "nickname": "Primary Checking", "last4": "3374", "balance": 11872.63, "openedDaysAgo": 9080, "status": "Active", "ownership": "Individual" },
+        { "type": "Savings", "nickname": "Retirement Bridge", "last4": "5908", "balance": 88140.0, "openedDaysAgo": 5200, "status": "Active", "ownership": "Individual" }
+      ],
+      "interactions": [
+        { "type": "BranchVisit", "summary": "Asked about adding his daughter as a joint owner on his checking account.", "createdBy": "Jordan Lee", "daysAgo": 4, "hour": 14, "minute": 0 },
+        { "type": "Email", "summary": "Sent the list of documents needed to add a joint owner.", "createdBy": "Jordan Lee", "daysAgo": 4, "hour": 14, "minute": 40 }
+      ],
+      "tasks": [
+        { "title": "Schedule joint owner signing appointment", "dueInDays": 0, "status": "Open", "createdDaysAgo": 4 }
+      ]
+    },
+    {
+      "firstName": "Maya", "lastName": "Johansson", "email": "maya.johansson@example.com", "phone": "(207) 555-0113",
+      "address": "128 Driftwood Avenue, Tidewater Falls, ME 04538", "dateOfBirth": "2001-01-08", "customerSince": "2024-09-03",
+      "maskedSsn": "***-**-6037", "segment": "Retail",
+      "accounts": [
+        { "type": "Checking", "nickname": "Student Checking", "last4": "1429", "balance": 618.72, "openedDaysAgo": 455, "status": "Active", "ownership": "Individual" }
+      ],
+      "interactions": [
+        { "type": "PhoneCall", "summary": "Asked how to set up mobile check deposit. Walked her through it step by step.", "createdBy": "Contact Center", "daysAgo": 19, "hour": 20, "minute": 30 }
+      ],
+      "tasks": [
+        { "title": "Check in about opening a savings account", "dueInDays": 9, "status": "Open", "createdDaysAgo": 19 }
+      ]
+    },
+    {
+      "firstName": "Caleb", "lastName": "Whitaker", "email": "caleb@whitakermarine.example.com", "phone": "(207) 555-0114",
+      "address": "3 Breakwater Pier, Port Ellery, ME 04107", "dateOfBirth": "1970-08-14", "customerSince": "2007-05-29",
+      "maskedSsn": "***-**-1175", "segment": "SmallBusiness",
+      "accounts": [
+        { "type": "Checking", "nickname": "Whitaker Marine Supply Operating", "last4": "2783", "balance": 27340.55, "openedDaysAgo": 6760, "status": "Active", "ownership": "Individual" },
+        { "type": "Savings", "nickname": "Off-Season Reserve", "last4": "6519", "balance": 46000.0, "openedDaysAgo": 4020, "status": "Active", "ownership": "Individual" },
+        { "type": "Checking", "nickname": "Payroll Account", "last4": "8846", "balance": 9115.2, "openedDaysAgo": 1900, "status": "Dormant", "ownership": "Individual" }
+      ],
+      "interactions": [
+        { "type": "BranchVisit", "summary": "Asked whether the dormant payroll account can be reactivated for seasonal staff in May.", "createdBy": "Jordan Lee", "daysAgo": 11, "hour": 13, "minute": 20 },
+        { "type": "Note", "summary": "Busiest from May through September. Best reached by phone before 9 a.m.", "createdBy": "Jordan Lee", "daysAgo": 200, "hour": 14, "minute": 0 }
+      ],
+      "tasks": [
+        { "title": "Send dormant account reactivation form", "dueInDays": 7, "status": "Open", "createdDaysAgo": 11 },
+        { "title": "Update business contact phone number", "dueInDays": -40, "status": "Done", "createdDaysAgo": 52 }
+      ]
+    },
+    {
+      "firstName": "Sofia", "lastName": "Marchetti", "email": "sofia.marchetti@example.com", "phone": "(978) 555-0115",
+      "address": "64 Juniper Street, Apt 2B, Easthaven, MA 01930", "dateOfBirth": "1996-02-27", "customerSince": "2026-11-01",
+      "maskedSsn": "***-**-8362", "segment": "Retail",
+      "accounts": [
+        { "type": "Checking", "nickname": "Everyday Checking", "last4": "5054", "balance": 1250.0, "openedDaysAgo": 1, "status": "Active", "ownership": "Individual" }
+      ],
+      "interactions": [
+        { "type": "BranchVisit", "summary": "Opened new Checking account via Branch Desk. Opening deposit $1,250.00 (cash).", "createdBy": "Jordan Lee", "daysAgo": 1, "hour": 16, "minute": 45 },
+        { "type": "Note", "summary": "New to the area. Relocated for a nursing position at the regional hospital.", "createdBy": "Jordan Lee", "daysAgo": 1, "hour": 17, "minute": 0 }
+      ],
+      "tasks": [
+        { "title": "Welcome call: confirm debit card and online banking", "dueInDays": 6, "status": "Open", "createdDaysAgo": 1 }
+      ]
+    },
+    {
+      "firstName": "Benjamin", "lastName": "Adeyemi", "email": "benjamin.adeyemi@example.com", "phone": "(603) 555-0116",
+      "address": "850 Granite Ridge Drive, Graywater, NH 03842", "dateOfBirth": "1981-07-07", "customerSince": "2013-03-04",
+      "maskedSsn": "***-**-2749", "segment": "Retail",
+      "accounts": [
+        { "type": "Checking", "nickname": "Primary Checking", "last4": "9360", "balance": 9034.18, "openedDaysAgo": 4650, "status": "Active", "ownership": "Joint", "jointOwnerName": "Folake Adeyemi" },
+        { "type": "Savings", "nickname": "College Fund", "last4": "4271", "balance": 27800.0, "openedDaysAgo": 2700, "status": "Active", "ownership": "Joint", "jointOwnerName": "Folake Adeyemi" }
+      ],
+      "interactions": [
+        { "type": "PhoneCall", "summary": "Requested a wire transfer for a home renovation contractor. Needs a callback to verify details.", "createdBy": "Jordan Lee", "daysAgo": 3, "hour": 20, "minute": 10 },
+        { "type": "BranchVisit", "summary": "Deposited a cashier's check and asked about the funds availability schedule.", "createdBy": "Renee Alvarez", "daysAgo": 26, "hour": 15, "minute": 30 }
+      ],
+      "tasks": [
+        { "title": "Callback to verify wire transfer details", "dueInDays": -2, "status": "Open", "createdDaysAgo": 3 }
+      ]
+    },
+    {
+      "firstName": "Charlotte", "lastName": "Nguyen", "email": "charlotte.nguyen@example.com", "phone": "(401) 555-0117",
+      "address": "17 Elmhurst Terrace, Dunmore, RI 02818", "dateOfBirth": "1987-12-19", "customerSince": "2018-08-13",
+      "maskedSsn": "***-**-5914", "segment": "Retail",
+      "accounts": [
+        { "type": "Checking", "nickname": "Everyday Checking", "last4": "7645", "balance": 4477.3, "openedDaysAgo": 2660, "status": "Active", "ownership": "Individual" },
+        { "type": "Savings", "nickname": "Travel Savings", "last4": "3832", "balance": 7925.5, "openedDaysAgo": 1750, "status": "Active", "ownership": "Individual" }
+      ],
+      "interactions": [
+        { "type": "Email", "summary": "Thanked the branch for resolving a missing payroll deposit last month.", "createdBy": "Jordan Lee", "daysAgo": 13, "hour": 17, "minute": 15 },
+        { "type": "PhoneCall", "summary": "Reported a missing payroll deposit. Traced it to an incorrect account number on file with her employer.", "createdBy": "Jordan Lee", "daysAgo": 34, "hour": 14, "minute": 25 }
+      ],
+      "tasks": [
+        { "title": "Confirm payroll deposit posted correctly", "dueInDays": -25, "status": "Done", "createdDaysAgo": 34 }
+      ]
+    },
+    {
+      "firstName": "Elijah", "lastName": "Kowalski", "email": "elijah.kowalski@example.com", "phone": "(207) 555-0118",
+      "address": "290 Foundry Road, Tidewater Falls, ME 04538", "dateOfBirth": "1958-03-31", "customerSince": "1995-11-20",
+      "maskedSsn": "***-**-0682", "segment": "Retail",
+      "accounts": [
+        { "type": "Checking", "nickname": "Senior Checking", "last4": "2017", "balance": 3350.0, "openedDaysAgo": 11300, "status": "Active", "ownership": "Individual" },
+        { "type": "CD", "nickname": "6-Month CD", "last4": "9583", "balance": 20000.0, "openedDaysAgo": 95, "status": "Active", "ownership": "Individual", "termMonths": 6 },
+        { "type": "Savings", "nickname": "Grandkids Fund", "last4": "6190", "balance": 12480.25, "openedDaysAgo": 3900, "status": "Active", "ownership": "Individual" }
+      ],
+      "interactions": [
+        { "type": "BranchVisit", "summary": "Asked for help updating beneficiaries on his CD and savings accounts.", "createdBy": "Jordan Lee", "daysAgo": 6, "hour": 15, "minute": 0 }
+      ],
+      "tasks": [
+        { "title": "Prepare beneficiary update forms", "dueInDays": 2, "status": "Open", "createdDaysAgo": 6 }
+      ]
+    },
+    {
+      "firstName": "Hannah", "lastName": "Sterling", "email": "hannah@sterlingfloral.example.com", "phone": "(978) 555-0119",
+      "address": "21 Market Square, Easthaven, MA 01930", "dateOfBirth": "1990-05-16", "customerSince": "2022-04-18",
+      "maskedSsn": "***-**-3421", "segment": "SmallBusiness",
+      "accounts": [
+        { "type": "Checking", "nickname": "Sterling Floral Studio Operating", "last4": "5378", "balance": 8760.34, "openedDaysAgo": 1320, "status": "Active", "ownership": "Individual" }
+      ],
+      "interactions": [
+        { "type": "BranchVisit", "summary": "Asked about a business savings account to set aside sales tax each month.", "createdBy": "Jordan Lee", "daysAgo": 2, "hour": 18, "minute": 40 },
+        { "type": "Email", "summary": "Sent an overview of business savings options and minimum balances.", "createdBy": "Jordan Lee", "daysAgo": 2, "hour": 19, "minute": 5 }
+      ],
+      "tasks": [
+        { "title": "Call Hannah about business savings account", "dueInDays": 0, "status": "Open", "createdDaysAgo": 2 }
+      ]
+    },
+    {
+      "firstName": "Lucas", "lastName": "Pereira", "email": "lucas.pereira@example.com", "phone": "(603) 555-0120",
+      "address": "33 Fieldstone Lane, Graywater, NH 03842", "dateOfBirth": "1985-09-21", "customerSince": "2015-12-07",
+      "maskedSsn": "***-**-7098", "segment": "Retail",
+      "accounts": [
+        { "type": "Checking", "nickname": "Everyday Checking", "last4": "4690", "balance": 2240.81, "openedDaysAgo": 3640, "status": "Active", "ownership": "Individual" },
+        { "type": "Savings", "nickname": "Car Fund", "last4": "8123", "balance": 6300.0, "openedDaysAgo": 900, "status": "Active", "ownership": "Individual" }
+      ],
+      "interactions": [
+        { "type": "PhoneCall", "summary": "Asked about overdraft protection options after a returned payment.", "createdBy": "Dana Kim", "daysAgo": 10, "hour": 16, "minute": 50 },
+        { "type": "Note", "summary": "Linked savings as overdraft protection per his request.", "createdBy": "Dana Kim", "daysAgo": 10, "hour": 17, "minute": 10 }
+      ],
+      "tasks": []
+    },
+    {
+      "firstName": "Amelia", "lastName": "Hargrove", "email": "amelia.hargrove@example.com", "phone": "(207) 555-0121",
+      "address": "6 Lighthouse Point, Marlow Cove, ME 04019", "dateOfBirth": "1973-11-13", "customerSince": "2006-06-26",
+      "maskedSsn": "***-**-9256", "segment": "Retail",
+      "accounts": [
+        { "type": "Checking", "nickname": "Primary Checking", "last4": "1762", "balance": 15890.07, "openedDaysAgo": 7090, "status": "Active", "ownership": "Individual" },
+        { "type": "Savings", "nickname": "Home Projects", "last4": "3405", "balance": 22115.9, "openedDaysAgo": 4400, "status": "Active", "ownership": "Individual" },
+        { "type": "CD", "nickname": "12-Month CD", "last4": "7291", "balance": 30000.0, "openedDaysAgo": 220, "status": "Active", "ownership": "Individual", "termMonths": 12 }
+      ],
+      "interactions": [
+        { "type": "Email", "summary": "Asked for year-to-date interest totals ahead of tax season.", "createdBy": "Jordan Lee", "daysAgo": 7, "hour": 13, "minute": 55 },
+        { "type": "BranchVisit", "summary": "Notarized two documents and updated her mailing address.", "createdBy": "Renee Alvarez", "daysAgo": 63, "hour": 18, "minute": 0 }
+      ],
+      "tasks": [
+        { "title": "Email year-to-date interest summary", "dueInDays": 1, "status": "Open", "createdDaysAgo": 7 }
+      ]
+    },
+    {
+      "firstName": "Noah", "lastName": "Fitzgerald", "email": "noah.fitzgerald@example.com", "phone": "(401) 555-0122",
+      "address": "512 Cobblestone Way, Dunmore, RI 02818", "dateOfBirth": "1993-04-02", "customerSince": "2019-10-15",
+      "maskedSsn": "***-**-1643", "segment": "Retail",
+      "accounts": [
+        { "type": "Checking", "nickname": "Everyday Checking", "last4": "6034", "balance": 1376.44, "openedDaysAgo": 2230, "status": "Active", "ownership": "Joint", "jointOwnerName": "Claire Fitzgerald" }
+      ],
+      "interactions": [
+        { "type": "PhoneCall", "summary": "Reported his debit card lost while traveling. Card blocked and a replacement ordered to the branch.", "createdBy": "Contact Center", "daysAgo": 12, "hour": 21, "minute": 20 },
+        { "type": "Note", "summary": "Replacement card arrived at the branch and is in the vault drawer for pickup.", "createdBy": "Jordan Lee", "daysAgo": 8, "hour": 14, "minute": 10 }
+      ],
+      "tasks": [
+        { "title": "Remind Noah to pick up replacement debit card", "dueInDays": -6, "status": "Open", "createdDaysAgo": 8 }
+      ]
+    },
+    {
+      "firstName": "Zoe", "lastName": "Papadakis", "email": "zoe@papadakiscatering.example.com", "phone": "(978) 555-0123",
+      "address": "88 Harbor Road, Unit 3, Easthaven, MA 01930", "dateOfBirth": "1982-06-24", "customerSince": "2017-01-30",
+      "maskedSsn": "***-**-4807", "segment": "SmallBusiness",
+      "accounts": [
+        { "type": "Checking", "nickname": "Personal Checking", "last4": "2948", "balance": 6120.6, "openedDaysAgo": 3225, "status": "Active", "ownership": "Individual" },
+        { "type": "Checking", "nickname": "Papadakis Catering Operating", "last4": "7516", "balance": 5000.0, "openedDaysAgo": 6, "status": "Active", "ownership": "Joint", "jointOwnerName": "Nikos Papadakis" }
+      ],
+      "interactions": [
+        { "type": "BranchVisit", "summary": "Opened new Checking account via Branch Desk. Opening deposit $5,000.00 (cash).", "createdBy": "Jordan Lee", "daysAgo": 6, "hour": 16, "minute": 30 },
+        { "type": "Email", "summary": "Sent business debit card and merchant services information.", "createdBy": "Jordan Lee", "daysAgo": 5, "hour": 13, "minute": 45 }
+      ],
+      "tasks": [
+        { "title": "Follow up on merchant services application", "dueInDays": 3, "status": "Open", "createdDaysAgo": 5 },
+        { "title": "Collect signed joint owner agreement", "dueInDays": -4, "status": "Done", "createdDaysAgo": 6 }
+      ]
+    },
+    {
+      "firstName": "Owen", "lastName": "Gallagher", "email": "owen.gallagher@example.com", "phone": "(207) 555-0124",
+      "address": "45 Tannery Lane, Tidewater Falls, ME 04538", "dateOfBirth": "1966-01-29", "customerSince": "2002-02-11",
+      "maskedSsn": "***-**-6370", "segment": "Retail",
+      "accounts": [
+        { "type": "Checking", "nickname": "Primary Checking", "last4": "8405", "balance": 5743.92, "openedDaysAgo": 8690, "status": "Active", "ownership": "Individual" },
+        { "type": "Savings", "nickname": "Boat Fund", "last4": "1957", "balance": 14200.0, "openedDaysAgo": 2500, "status": "Active", "ownership": "Individual" }
+      ],
+      "interactions": [
+        { "type": "BranchVisit", "summary": "Requested a cashier's check for a boat trailer purchase.", "createdBy": "Dana Kim", "daysAgo": 18, "hour": 15, "minute": 40 }
+      ],
+      "tasks": [
+        { "title": "Mail updated signature card", "dueInDays": -12, "status": "Done", "createdDaysAgo": 18 }
+      ]
+    },
+    {
+      "firstName": "Lila", "lastName": "Montgomery", "email": "lila.montgomery@example.com", "phone": "(603) 555-0125",
+      "address": "702 Willow Bend, Graywater, NH 03842", "dateOfBirth": "1999-10-10", "customerSince": "2025-03-17",
+      "maskedSsn": "***-**-2531", "segment": "Retail",
+      "accounts": [
+        { "type": "Checking", "nickname": "Everyday Checking", "last4": "3620", "balance": 2090.15, "openedDaysAgo": 258, "status": "Active", "ownership": "Individual" },
+        { "type": "Savings", "nickname": "First Apartment", "last4": "5749", "balance": 3400.0, "openedDaysAgo": 258, "status": "Active", "ownership": "Individual" }
+      ],
+      "interactions": [
+        { "type": "PhoneCall", "summary": "Asked whether a 6-month CD or savings makes more sense for money she needs next summer.", "createdBy": "Jordan Lee", "daysAgo": 3, "hour": 17, "minute": 25 },
+        { "type": "Email", "summary": "Sent a comparison of savings and short-term CD options.", "createdBy": "Jordan Lee", "daysAgo": 3, "hour": 17, "minute": 50 }
+      ],
+      "tasks": [
+        { "title": "Follow up on savings versus CD comparison", "dueInDays": 4, "status": "Open", "createdDaysAgo": 3 }
+      ]
+    }
+  ]
+}
