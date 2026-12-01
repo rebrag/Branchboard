@@ -12,7 +12,9 @@ a **Vue 3** single-page app talking to a **.NET 10** Web API, hosted on Vercel a
 > values such as `***-**-1234`), and there is no real authentication, identity verification or OFAC
 > screening.
 
-**Live demo:** _add your Vercel URL here_ · **API docs (Swagger):** _add `https://<your-app>.azurewebsites.net/swagger`_
+**Live demo:** <https://branchdesk.vercel.app> · **API docs (Swagger):** <https://branch-desk-api-jg-hghdapgmerc3ckd2.westus3-01.azurewebsites.net/swagger>
+
+_The API runs on Azure's free tier and sleeps when idle, so the first load can take 10 to 30 seconds._
 
 ---
 
