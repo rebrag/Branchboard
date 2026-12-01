@@ -16,6 +16,8 @@ a **Vue 3** single-page app talking to a **.NET 10** Web API, hosted on Vercel a
 
 _The API runs on Azure's free tier and sleeps when idle, so the first load can take 10 to 30 seconds._
 
+![Branch Desk Today dashboard: tasks due today, overdue tasks and recently opened accounts](docs/screenshots/today.png)
+
 ---
 
 ## Architecture
@@ -371,26 +373,37 @@ Check it: open `https://<your-app>.azurewebsites.net/swagger`, then try `GET /ap
 
 ## Screenshots
 
-Screenshots go in [`docs/screenshots`](docs/screenshots). Uncomment each line below once its image
-exists.
+Captured from the live demo. The Today dashboard is shown at the top of this page.
 
-<!--
-![Today dashboard](docs/screenshots/today.png)
-![Customer search](docs/screenshots/customers.png)
-![Customer profile](docs/screenshots/customer-profile.png)
-![Open account wizard](docs/screenshots/open-account-wizard.png)
-![Review and submit](docs/screenshots/open-account-review.png)
-![Account opened](docs/screenshots/open-account-success.png)
--->
+### Customer search
 
-| Screen               | File (placeholder)                         |
-| -------------------- | ------------------------------------------ |
-| Today dashboard      | `docs/screenshots/today.png`               |
-| Customer search      | `docs/screenshots/customers.png`           |
-| Customer profile     | `docs/screenshots/customer-profile.png`    |
-| Open account wizard  | `docs/screenshots/open-account-wizard.png` |
-| Review & submit      | `docs/screenshots/open-account-review.png` |
-| Account opened       | `docs/screenshots/open-account-success.png` |
+Debounced search by name, email or phone, with server-side pagination.
+
+![Customer search results for "ha"](docs/screenshots/customers.png)
+
+### Customer profile
+
+Key details, accounts with formatted balances, follow-up tasks and the interaction timeline.
+
+![Customer profile for a fictional customer](docs/screenshots/customer-profile.png)
+
+### Open account wizard
+
+Step 1 of 6, with the progress indicator and inline validation after trying to continue without a CD term.
+
+![Open account wizard showing a validation message on the Product step](docs/screenshots/open-account-wizard.png)
+
+### Review & submit
+
+Everything entered across the five steps, each with an Edit link back to its step.
+
+![Review and submit step of the open account wizard](docs/screenshots/open-account-review.png)
+
+### Account opened
+
+The confirmation screen: the new account, the debited funding account and the timeline entry that was recorded.
+
+![Confirmation screen after an account is opened](docs/screenshots/open-account-success.png)
 
 ## Next steps
 
